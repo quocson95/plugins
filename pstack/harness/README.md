@@ -8,6 +8,7 @@ This fork of `cursor/plugins` adds ports of pstack to harnesses upstream does no
 | Antigravity | `harness/pstack/antigravity/` | `pstack/docs/harness/antigravity.md` |
 | OpenCode | `harness/pstack/opencode/` | `pstack/docs/harness/opencode.md` |
 | ZCode | `harness/pstack/zcode/` | `pstack/docs/harness/zcode.md` |
+| DSH | `harness/pstack/dsh/` | `pstack/docs/harness/dsh.md` |
 
 ## How a port is built
 
@@ -156,6 +157,20 @@ sh ~/.local/share/quocson95-plugins/harness/pstack/zcode/install.sh
 Release a sync with `git -C ~/.local/share/quocson95-plugins pull`, then rerun `install.sh` to link any new skill.
 
 Check with `zcode skills list`. Every pstack skill shows as `(user/zcode)`. Then open a new session and ask it to quote the pstack mandate.
+
+## DSH
+
+DSH (`dsh` / `dsh-tui`) reads skills from `~/.dsh/skills/` (rank 400, taking precedence over `~/.agents/skills/` at rank 500) and global instructions from `~/.dsh/AGENTS.md`. `install.sh` links the tree at `~/.dsh/pstack`, links each skill into `~/.dsh/skills/`, seeds `~/.dsh/pstack-models.md` when missing, and idempotently writes the `<!-- pstack:dsh -->` block into `~/.dsh/AGENTS.md` (which also enforces `subagent` fresh context over `subagent_fork` so children do not clone parent history and hit rate limits).
+
+Because DSH hides skills with `disable-model-invocation: true` from both the catalog and the `skill` tool, `port.json` strips that line so every pstack skill can be loaded by the model or invoked with `/<name>`.
+
+Install:
+
+```sh
+sh <path-to>/harness/pstack/dsh/install.sh
+```
+
+Release a sync with `git pull`, regenerate `harness/pstack/`, and rerun `install.sh`.
 
 ## Session summaries
 

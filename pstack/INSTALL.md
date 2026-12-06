@@ -10,6 +10,7 @@ Each harness installs its own generated tree from [`harness/pstack/`](../harness
 | OpenCode | `opencode plugin add 'github:quocson95/plugins#main::path:harness/pstack/opencode'` | `opencode plugin remove pstack`, then rerun the install command. `opencode plugin update` fails on a GitHub plugin. |
 | Antigravity | `agy plugin install https://github.com/quocson95/plugins/tree/pstack-antigravity` | Rerun the install command. |
 | ZCode | `git clone https://github.com/quocson95/plugins ~/.local/share/quocson95-plugins`, then `sh ~/.local/share/quocson95-plugins/harness/pstack/zcode/install.sh` | `git -C ~/.local/share/quocson95-plugins pull`, then rerun `install.sh` |
+| DSH | `git clone https://github.com/quocson95/plugins ~/.local/share/quocson95-plugins`, then `sh ~/.local/share/quocson95-plugins/harness/pstack/dsh/install.sh` | `git -C ~/.local/share/quocson95-plugins pull`, then rerun `install.sh` |
 | Any, skills only | `npx skills add quocson95/plugins -a <agent>` | Rerun the command. |
 
 ## Claude Code
@@ -35,6 +36,10 @@ The `pstack-antigravity` branch holds only the Antigravity tree, because `agy` n
 ## ZCode
 
 `install.sh` links each skill into `~/.zcode/skills/` and registers the session hook in `~/.zcode/cli/config.json`. A rerun is safe. Do not put pstack in `~/.agents/skills/`, because OpenCode reads that folder too.
+
+## DSH
+
+`install.sh` links `~/.dsh/pstack`, symlinks each DSH-adapted skill into `~/.dsh/skills/` (rank 400, overriding `~/.agents/skills/`), seeds `~/.dsh/pstack-models.md`, and adds a `<!-- pstack:dsh -->` section to `~/.dsh/AGENTS.md` mapping Cursor tools to DSH's `subagent` (fresh context, not `subagent_fork`). Every pstack skill is model-invocable in DSH.
 
 ## Skills only
 
