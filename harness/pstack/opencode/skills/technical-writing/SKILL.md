@@ -46,7 +46,7 @@ One document, one mode. Don't mix modes. Split and link instead.
 ## Make statements load one at a time (STE rules)
 
 - One instruction per sentence. One thought per sentence everywhere else.
-- Split instructions longer than about 20 words and other sentences longer than about 25.
+- Split an instruction that carries two actions, and any sentence the reader has to reread.
 - Put the warning or condition before the step it guards.
 - Keep "the" and "a".
 - Give each word one meaning, and pick one word per action.

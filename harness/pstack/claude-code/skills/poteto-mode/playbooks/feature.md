@@ -1,6 +1,6 @@
 ### Feature
 
-**You own the design. Plan, review, verify.** Delegate implementation. Stay in the lead.
+**You own the design. Plan, review, verify.** Delegate implementation when it splits into pieces big enough to repay a subagent's start-up reading, and write a small contained change yourself. Stay in the lead and review every diff.
 
 1. Trace the affected subsystem.
 2. `architect` for the shape.
