@@ -27,6 +27,7 @@ The remaining triggers live only here:
 - Shipping UI / IDE / CLI → `control-ui` or `control-cli` from `cursor-team-kit`.
 - A number you measured → **benchmark-checklist**.
 - PR status → the **Babysit** playbook, not Cursor's built-in babysit skill. Landing a green stack → the **Shipping** playbook.
+- Request to verify an existing PR locally or manually: use **Shipping**, step 1 only, unless the operator also asks to land.
 - Bot review comments → judge each on its merits.
 - Long or unattended work → **show-me-your-work**.
 
