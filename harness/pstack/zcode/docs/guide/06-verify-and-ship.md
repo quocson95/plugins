@@ -157,6 +157,12 @@ Green is not the same as safe. When you're ready to land, say so:
 /poteto-mode land the stack.
 ```
 
-The [Shipping playbook](../../skills/poteto-mode/playbooks/shipping.md) verifies each PR independently before it arms anything. One fresh agent per PR proves the behavior live, and the agent that judges a change is never the one that wrote it. Then Shipping lands only the contiguous verified run from the bottom, one PR at a time through GitHub by default or Origin when its CLI is available, and reports the first PR that breaks the chain. A verified PR sitting above an unverified one waits, because merging it would pull the gap in underneath.
+The [Shipping playbook](../../skills/poteto-mode/playbooks/shipping.md) runs a local gate before it arms anything. An independent local agent or human reviewer compares the PR base and exact head on the real app and records the verdict on the PR. Cursor Cloud is optional. To run or hand off the manual gate without merging, ask:
+
+```text
+/poteto-mode verify PR 123 with the local gate. Give me manual steps for anything you can't run. Don't merge.
+```
+
+When asked to land, Shipping merges only the contiguous verified run from the bottom, one PR at a time through GitHub by default or Origin when its CLI is available. A verified PR sitting above an unverified one waits.
 
 Next: [Run work while you sleep](./07-overnight.md).
