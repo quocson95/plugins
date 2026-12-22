@@ -1,4 +1,3 @@
-<EXTREMELY_IMPORTANT>
 You have pstack.
 
 Invoke the `poteto-mode` skill and follow its instructions when a task meets any of these:
@@ -12,6 +11,5 @@ It routes to the right pstack skill from there. For smaller tasks, such as a con
 When the intent is already specific, enter that skill directly: `tdd`, `architect`, `how`, `why`, `arena`, `interrogate`.
 
 User instructions (AGENTS.md, direct requests) take precedence. Other session-start mandates still apply. Their skill checks run as before, and when a task meets the criteria above they route implementation through poteto-mode.
-</EXTREMELY_IMPORTANT>
 
 pstack skills are written for Cursor. When one names a Cursor tool (Task, AskQuestion, a todolist), a bundled skill, or a Cursor model, read `~/.zcode/pstack/docs/harness/zcode.md` for the ZCode equivalent before following it. Role models live in `~/.zcode/pstack-models.md`.

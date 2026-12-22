@@ -6,8 +6,6 @@ disable-model-invocation: true
 
 # Grill
 
-In Claude Code, read [the Claude Code adapter](../../docs/harness/claude-code.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Claude Code.
-
 Settle a plan's open decisions with the user, one round at a time, and leave the settled language and decisions in the repo where later agents read them.
 
 ## The design tree
@@ -16,7 +14,7 @@ Every decision branches into the decisions that hang off it. The **frontier** is
 
 ## Before each round
 
-Classify every frontier question per the `AskQuestion` trigger in the **poteto-mode** skill.
+Classify every frontier question:
 
 - A fact you can look up in the code, docs, or tools is yours. Send a subagent for it (the **guard-the-context-window** principle skill). Only the questions downstream of it wait. Ask the rest now.
 - A fact you can observe by running something is yours. Settle it with `../poteto-mode/playbooks/prototype.md`.

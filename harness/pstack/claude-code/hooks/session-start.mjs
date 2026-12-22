@@ -5,8 +5,10 @@
 import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const SHEET = join(process.env.CLAUDE_CONFIG_DIR || join(homedir(), ".claude"), "rules", "pstack-models.md");
+const SKILLS = fileURLToPath(new URL("../skills", import.meta.url));
 
 function hookOff() {
   try {
@@ -18,7 +20,7 @@ function hookOff() {
 
 try {
   if (!hookOff()) {
-    const context = readFileSync(new URL("./session-start-context.md", import.meta.url), "utf8").trim();
+    const context = readFileSync(new URL("./session-start-context.md", import.meta.url), "utf8").trim().replaceAll("{{skills}}", () => SKILLS);
     console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: context } }));
   }
 } catch (error) {
